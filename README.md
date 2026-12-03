@@ -55,12 +55,6 @@ To add a page:
 
 `src/data/site.ts` is the site map. Each page's sections are the anchors shown in the header's "on this page" row (desktop), or nested under the page in the menu (phones), while visitors are on that page. The highlight follows the section being read.
 
-## Media to add
-
-- `public/media/hero.mp4` - the hero background: rain on a caravan window, a 20 second muted loop at 1280×720, about 3 MB.
-- `public/media/hero-poster.webp` - a still frame shown while the video loads and for visitors who prefer reduced motion.
-- Job photos in `public/media/gallery/`, listed in `src/data/gallery.ts`. Placeholders show in `npm run dev` only.
-
 ## Components
 
 | Component | Props |

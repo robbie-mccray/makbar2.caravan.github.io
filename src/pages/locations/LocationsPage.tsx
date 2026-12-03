@@ -32,10 +32,7 @@ export function LocationsPage() {
         eyebrow="Areas covered"
         title="The areas I cover"
         copy="Caravan servicing, repairs and habitation checks in Cheshire, Stockport, Knutsford, the High Peak and Anglesey."
-        // TODO before going live: locations-banner.webp is currently the
-        // watermarked iStock preview (image 1292399669). Buy the licence and
-        // replace the file with the clean download, keeping the same name.
-        image="/media/locations-banner.webp"
+        image="/media/locations-banner.jpg"
       />
       <section
         id={AREAS_SECTION_ID}
