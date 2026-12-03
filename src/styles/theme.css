@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Figtree for text and UI; Fraunces (class font-display) for headings,
+     the statement and the wordmark. Both load from Google Fonts in each
+     page's HTML file. */
+  --font-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --color-site-dark: #32373c;
+  --color-site-green: #198754;
+  --color-site-green-hover: #157347;
+  --color-site-mint: #97c9b2;
+  --color-site-panel: #212529;
+  --color-site-soft-text: #eef4f1;
+
+  /* Campfire accent. Ember is 5.09:1 on site-dark */
+  --color-site-accent: #f2913a;
+  --color-site-flame: #f5b642; /* review stars */
+
+  /* Deep ember for filled buttons */
+  --color-site-ember: #b8481a;
+  --color-site-ember-hover: #9a3810;
+
+  /* Same breakpoints the site used under Bootstrap */
+  --breakpoint-sm: 36rem;   /* 576px */
+  --breakpoint-md: 48rem;   /* 768px */
+  --breakpoint-lg: 62rem;   /* 992px */
+  --breakpoint-xl: 75rem;   /* 1200px */
+  --breakpoint-2xl: 87.5rem; /* 1400px */
+}
+
+/* Centred page column, the same widths as Bootstrap's .container. */
+@utility site-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+
+  @media (width >= 36rem) { max-width: 540px; }
+  @media (width >= 48rem) { max-width: 720px; }
+  @media (width >= 62rem) { max-width: 960px; }
+  @media (width >= 75rem) { max-width: 1140px; }
+  @media (width >= 87.5rem) { max-width: 1320px; }
+}
+
+/* Glowing-coal fill for the main call to action, with white text. */
+@utility bg-site-ember-glow {
+  background-image: linear-gradient(180deg, #c4501a 0%, #a83e12 100%);
+}
+
+@utility bg-site-ember-glow-hover {
+  background-image: linear-gradient(180deg, #b8481a 0%, #9a3810 100%);
+}
+
+/* Locations page map (Leaflet). The OpenStreetMap tiles are inverted into a
+   dark map so they sit with the charcoal page. */
+.area-map {
+  background: #1a1d20;
+  font-family: var(--font-sans);
+
+  .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.5);
+  }
+
+  .leaflet-tooltip.area-map-label {
+    padding: 2px 10px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 999px;
+    background: rgb(26 29 32 / 0.88);
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+
+    &::before {
+      display: none;
+    }
+
+    &.is-selected {
+      border-color: var(--color-site-accent);
+      color: var(--color-site-accent);
+    }
+
+    /* Town names: hidden until their pin is hovered or focused, or their
+       area is selected. */
+    &.area-map-label--town {
+      display: none;
+      padding: 1px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-site-soft-text);
+
+      &.is-visible {
+        display: block;
+      }
+
+      /* The town chosen from its pill or pin. */
+      &.is-current {
+        display: block;
+        border-color: var(--color-site-accent);
+        color: #ffffff;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* Map pins (Leaflet divIcons): accent orange for the main areas, grey for
+     the towns under them. */
+  .area-map-pin {
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.55));
+      transition: transform 0.15s ease;
+      transform-origin: 50% 100%;
+    }
+
+    path {
+      stroke: rgb(0 0 0 / 0.35);
+      stroke-width: 1;
+    }
+
+    circle {
+      fill: #1a1d20;
+    }
+
+    &:hover svg,
+    &:focus-visible svg,
+    &.is-selected svg {
+      transform: scale(1.15);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-site-accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  .area-map-pin--area path {
+    fill: var(--color-site-accent);
+  }
+
+  .area-map-pin--town {
+    path {
+      fill: #9aa3ab;
+    }
+
+    &.is-selected path {
+      fill: #c3c9ce;
+    }
+
+    /* The town chosen from its pill or pin: white with an accent ring. */
+    &.is-current path {
+      fill: #ffffff;
+      stroke: var(--color-site-accent);
+      stroke-width: 2.5;
+    }
+
+    &.is-current svg {
+      transform: scale(1.35);
+    }
+  }
+
+  .leaflet-control-zoom {
+    border: 1px solid rgb(255 255 255 / 0.15);
+
+    a {
+      border-color: rgb(255 255 255 / 0.15);
+      background: var(--color-site-panel);
+      color: #ffffff;
+
+      &:hover {
+        color: var(--color-site-accent);
+      }
+    }
+  }
+
+  .leaflet-control-attribution {
+    background: rgb(26 29 32 / 0.85);
+    color: var(--color-site-soft-text);
+
+    a {
+      color: var(--color-site-mint);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    /* Keeps anchor targets and keyboard focus clear of the fixed header,
+       which gains an "on this page" row from 992px. */
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (width >= 62rem) {
+      scroll-padding-top: 6.75rem;
+    }
+  }
+
+  /* Page scrollbar: an ember thumb (#f2913a, #ffa85a on hover) on a track
+     that matches the page (#212529).
+
+     The colours are written out, not var(): Chrome styles the page
+     scrollbar apart from the page, and CSS variables don't reliably reach
+     it, which leaves it transparent. To change the scheme, update the hex
+     values in all four rules below. */
+
+  /* Chrome, Edge and Safari. The track shows round the thumb as a 3px
+     border, so the thumb reads as a slim pill. Chrome and Edge ignore
+     these once scrollbar-color is set, so that is left to Firefox below. */
+  html::-webkit-scrollbar {
+    width: 12px;
+    background: #212529;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    border: 3px solid #212529;
+    border-radius: 999px;
+    background: #f2913a;
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active {
+    background: #ffa85a;
+  }
+
+  /* Firefox has no hover colour, only thumb and track. */
+  @supports (-moz-appearance: none) {
+    html {
+      scrollbar-color: #f2913a #212529;
+    }
+  }
+
+  /* Fraunces at its softest: rounded, hand-made terminals. Its optical size
+     follows the font size on its own. */
+  .font-display {
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  /* The page behind an open review dialog stays put. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: var(--color-site-panel);
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  /* Tailwind leaves buttons with the default arrow cursor. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Visitors who ask for less motion get instant state changes instead of
+     slides, lifts and fades. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
