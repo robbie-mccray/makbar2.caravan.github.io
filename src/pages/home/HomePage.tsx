@@ -1,6 +1,7 @@
-import { FaEnvelope, FaFacebookF, FaPhone } from 'react-icons/fa6'
+import { FaEnvelope, FaFacebookF, FaInstagram, FaPhone } from 'react-icons/fa6'
 import {
   ActionButtons,
+  AwsBadge,
   Hero,
   Layout,
   MceaBadge,
@@ -21,10 +22,18 @@ import { services } from '@/data/services'
 import { ownerName, siteName } from '@/data/site'
 import { reviews } from '@/lib/reviews'
 
-// Contact is the campfire call to action and Call the site green.
+// Brand colours for the social profiles, with a darker hover shade. White
+// passes 4.5:1 on all of them (Instagram's purple-pink 5.1:1).
+const facebookColor = { bg: '#3b5998', hover: '#30497d' }
+const instagramColor = { bg: '#c13584', hover: '#a22c6f' }
+
+// Contact is the campfire call to action, Call the site green, and the social
+// profiles their brand colours.
 const heroButtons: ActionButton[] = [
   { label: 'Contact', href: `mailto:${contact.email}`, icon: <FaEnvelope aria-hidden />, variant: 'accent' },
   { label: 'Call', href: `tel:${contact.phone}`, icon: <FaPhone aria-hidden /> },
+  { label: 'Facebook', href: contact.facebook, icon: <FaFacebookF aria-hidden />, color: facebookColor, external: true },
+  { label: 'Instagram', href: contact.instagram, icon: <FaInstagram aria-hidden />, color: instagramColor, external: true },
 ]
 
 const socialProfiles: SocialProfile[] = [
@@ -34,7 +43,15 @@ const socialProfiles: SocialProfile[] = [
     href: contact.facebook,
     icon: FaFacebookF,
     blurb: 'Follow Country Caravan Care on Facebook.',
-    color: '#3b5998',
+    color: facebookColor.bg,
+  },
+  {
+    name: 'Instagram',
+    handle: '@countrycaravancareuk',
+    href: contact.instagram,
+    icon: FaInstagram,
+    blurb: 'Follow Country Caravan Care on Instagram.',
+    color: instagramColor.bg,
   },
 ]
 
@@ -59,10 +76,16 @@ export function HomePage() {
 
       <Statement
         image={{ src: '/media/van.webp', alt: 'The Country Caravan Care van', width: 1280, height: 640 }}
-        footer={<MceaBadge />}
+        footer={
+          <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+            <MceaBadge />
+            <AwsBadge />
+          </div>
+        }
       >
         Hello! My name’s <Statement.Mark>{ownerName}</Statement.Mark>. I’m an experienced caravan engineer,{' '}
-        <Statement.Mark>registered with the MCEA</Statement.Mark>, and I grew up going on holidays in a touring caravan.
+        <Statement.Mark>registered with the MCEA</Statement.Mark> and <Statement.Mark>approved by the AWS</Statement.Mark>. Your
+        caravan is your second home, so I look after it like one.
       </Statement>
 
       <WhyMe
@@ -94,7 +117,7 @@ export function HomePage() {
         id="follow"
         kicker="Follow along"
         title="Find me online"
-        intro="Follow Country Caravan Care on Facebook."
+        intro="Follow Country Caravan Care on Facebook and Instagram."
         profiles={socialProfiles}
         photos={gallery}
       />

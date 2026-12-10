@@ -35,7 +35,7 @@ export function NextSteps({ reviews, reviewsHref, areasHref, contactHref }: Next
         </StepLink>
       )}
       <StepLink href={areasHref} arrow={<FaArrowRight />}>
-        <StepIcon className="bg-site-green/30 text-site-mint">
+        <StepIcon>
           <FaLocationDot />
         </StepIcon>
         <span className="grid gap-0.5">
@@ -44,7 +44,7 @@ export function NextSteps({ reviews, reviewsHref, areasHref, contactHref }: Next
         </span>
       </StepLink>
       <StepLink href={contactHref} arrow={<FaArrowRight />}>
-        <StepIcon className="bg-site-ember/25 text-site-accent">
+        <StepIcon>
           <FaEnvelope />
         </StepIcon>
         <span className="grid gap-0.5">
@@ -71,9 +71,9 @@ function StepLink({ href, arrow, children }: { href: string; arrow: ReactNode; c
   )
 }
 
-function StepIcon({ className, children }: { className: string; children: ReactNode }) {
+function StepIcon({ children }: { children: ReactNode }) {
   return (
-    <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-[1.1rem] ${className}`} aria-hidden="true">
+    <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-[1.1rem] bg-site-green/30 text-site-mint transition-colors group-hover:bg-site-accent/15 group-hover:text-site-accent group-focus-visible:bg-site-accent/15 group-focus-visible:text-site-accent`} aria-hidden="true">
       {children}
     </span>
   )

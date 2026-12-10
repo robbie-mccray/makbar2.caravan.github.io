@@ -6,6 +6,20 @@ export type ActionButton = {
   icon?: ReactNode
   /** "accent" is the campfire ember call to action; otherwise site green. */
   variant?: 'accent'
+  /**
+   * A brand colour, e.g. Facebook blue, in place of the variant's colour, with
+   * its hover shade. White text must pass 4.5:1 on both.
+   */
+  color?: { bg: string; hover: string }
+  /**
+   * Classes for the label, e.g. "@max-[32rem]:sr-only" to show only the icon
+   * in a narrow container. The label stays readable to screen readers.
+   */
+  labelClassName?: string
+  /** Extra classes for the button, e.g. to square it up when it shows only its icon. */
+  className?: string
+  /** Opens in a new tab, e.g. a social profile. */
+  external?: boolean
 }
 
 type ActionButtonsProps = {
@@ -21,23 +35,25 @@ export function ActionButtons({ buttons }: ActionButtonsProps) {
       {buttons.map((button) => {
         const isAccent = button.variant === 'accent'
         const style = {
-          '--button-bg': isAccent ? 'var(--color-site-ember)' : 'var(--color-site-green)',
-          '--button-hover-bg': isAccent ? 'var(--color-site-ember-hover)' : 'var(--color-site-green-hover)',
+          '--button-bg': button.color?.bg ?? (isAccent ? 'var(--color-site-ember)' : 'var(--color-site-green)'),
+          '--button-hover-bg': button.color?.hover ?? (isAccent ? 'var(--color-site-ember-hover)' : 'var(--color-site-green-hover)'),
         } as CSSProperties
 
         return (
           <a
             key={button.label}
             href={button.href}
-            className={
+            className={`${
               isAccent
                 ? `${baseClasses} bg-site-ember-glow shadow-[inset_0_1px_0_rgb(245_182_66/0.35)] hover:bg-site-ember-glow-hover`
                 : baseClasses
-            }
+            } ${button.className ?? ''}`}
             style={style}
+            {...(button.external && { target: '_blank', rel: 'noopener noreferrer' })}
           >
             {button.icon}
-            {button.label}
+            {button.labelClassName ? <span className={button.labelClassName}>{button.label}</span> : button.label}
+            {button.external && <span className="sr-only">(opens in a new tab)</span>}
           </a>
         )
       })}

@@ -20,7 +20,7 @@ export { WhyMe } from './sections/WhyMe'
 // UI: small building blocks used inside sections.
 export { ActionButtons, type ActionButton } from './ui/ActionButtons'
 export { Carousel } from './ui/Carousel'
-export { MceaBadge } from './ui/MceaBadge'
+export { AwsBadge, MceaBadge } from './ui/MceaBadge'
 export { NextSteps } from './ui/NextSteps'
 export { ReviewsSummary } from './ui/ReviewsSummary'
 export { SectionHeading } from './ui/SectionHeading'

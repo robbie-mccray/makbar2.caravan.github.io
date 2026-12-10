@@ -50,8 +50,8 @@ export const services: Service[] = [
     description:
       'A full safety check of all the gas and electric appliances, an inspection of the brakes and chassis and the external and internal components, and a full damp report of the caravan.',
     includes: [
-      'Gas and electric appliance safety checks',
-      'Brakes and chassis inspection',
+      'Gas, electrical, and plumbing systems',
+      'Brakes, chassis, and hitch assembly/inspection',
       'External and internal components',
       'Full damp report',
     ],
@@ -65,7 +65,8 @@ export const services: Service[] = [
     summary: 'Habitation checks for motorhomes and campervans.',
     description:
       'A habitation check of your motorhome or campervan’s gas and water systems and electrics, with a damp report included. Think of it as a spa day for your van.',
-    includes: ['Gas system', 'Water system', 'Electrics', 'Damp report'],
+    includes: ['Gas, electrical, and plumbing systems', 'External and internal components', 'Full damp report'],
+    price: 'From £180',
   },
   {
     id: 'water-heater-repairs',

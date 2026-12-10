@@ -56,7 +56,7 @@ export function ServicesPage() {
                     <FaEnvelope aria-hidden /> Enquire now
                   </a>
                 </div>
-                <div className="self-start rounded-2xl border border-white/8 bg-site-dark/60 p-6 lg:p-8">
+                <div className="self-start rounded-2xl lg:self-center border border-white/8 bg-site-dark/60 p-6 lg:p-8">
                   <h3 className="mt-0 mb-4 text-[0.8rem] font-bold tracking-[0.12em] text-site-mint uppercase">What’s covered</h3>
                   <ul className="m-0 grid list-none gap-3 p-0">
                     {service.includes?.map((item) => (
