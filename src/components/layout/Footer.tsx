@@ -1,4 +1,4 @@
-import { FaAward, FaCaravan, FaEnvelope, FaFacebookF, FaPhone } from 'react-icons/fa6'
+import { FaAward, FaCaravan, FaCircleCheck, FaEnvelope, FaFacebookF, FaInstagram, FaPhone } from 'react-icons/fa6'
 import { contact, formatPhone } from '@/data/contact'
 import { locations } from '@/data/locations'
 import { sitePages, siteName } from '@/data/site'
@@ -36,6 +36,17 @@ export function Footer() {
             </li>
             <li>
               <a
+                href={contact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${siteName} on Instagram (opens in a new tab)`}
+                className="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-site-accent hover:text-site-accent focus-visible:ring-4 focus-visible:ring-site-accent/50 focus-visible:outline-none"
+              >
+                <FaInstagram aria-hidden />
+              </a>
+            </li>
+            <li>
+              <a
                 href={contact.mcea}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -44,6 +55,18 @@ export function Footer() {
                 <FaAward aria-hidden className="text-site-mint" />
                 MCEA
                 <span className="sr-only">listing (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.aws}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-[0.9rem] font-semibold text-white transition-colors hover:border-site-accent hover:text-site-accent focus-visible:ring-4 focus-visible:ring-site-accent/50 focus-visible:outline-none"
+              >
+                <FaCircleCheck aria-hidden className="text-site-mint" />
+                AWS
+                <span className="sr-only">(Approved Workshop Scheme) listing (opens in a new tab)</span>
               </a>
             </li>
           </ul>

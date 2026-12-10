@@ -28,13 +28,13 @@ export const locations: Location[] = [
   {
     id: 'cheshire',
     name: 'Cheshire',
-    pin: [53.19, -2.52],
+    // The middle of its towns, between Alderley Edge and Macclesfield.
+    pin: [53.26, -2.2],
     towns: [
       { name: 'Wilmslow', pin: [53.326, -2.231] },
       { name: 'Macclesfield', pin: [53.259, -2.127] },
       { name: 'Alderley Edge', pin: [53.304, -2.237] },
       { name: 'Congleton', pin: [53.163, -2.213] },
-      { name: 'Northwich', pin: [53.259, -2.518] },
     ],
   },
   {
@@ -58,6 +58,7 @@ export const locations: Location[] = [
       { name: 'Holmes Chapel', pin: [53.203, -2.354] },
       { name: 'Lymm', pin: [53.381, -2.477] },
       { name: 'Tatton', pin: [53.33, -2.383] },
+      { name: 'Northwich', pin: [53.259, -2.518] },
     ],
   },
   {

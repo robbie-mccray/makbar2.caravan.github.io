@@ -28,18 +28,18 @@ export function ContactCta() {
           <p className="m-0 text-[1.05rem] text-site-soft-text/90">Email or call me about any of my services.</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="grid gap-4">
           <ContactBox
             icon={<FaEnvelope aria-hidden />}
             label="Email"
-            value={<span className="break-all">{contact.email}</span>}
-            button={{ label: 'Contact', href: `mailto:${contact.email}`, icon: <FaEnvelope aria-hidden />, variant: 'accent' }}
+            value={<EmailAddress email={contact.email} />}
+            button={{ label: 'Contact', href: `mailto:${contact.email}`, icon: <FaEnvelope aria-hidden />, variant: 'accent', ...iconOnly }}
           />
           <ContactBox
             icon={<FaPhone aria-hidden />}
             label="Call"
             value={formatPhone(contact.phone)}
-            button={{ label: 'Call', href: `tel:${contact.phone}`, icon: <FaPhone aria-hidden /> }}
+            button={{ label: 'Call', href: `tel:${contact.phone}`, icon: <FaPhone aria-hidden />, ...iconOnly }}
           />
         </div>
       </div>
@@ -56,12 +56,35 @@ type ContactBoxProps = {
   button: ActionButton
 }
 
-/** One way to get in touch: what it is, the detail, and the button. */
+// The boxes are container queries on their own width, not the screen's, as
+// they are full width on tablets but narrow beside the heading on laptops.
+// Narrower than 29.5rem, the detail and a labelled button don't fit on one
+// row, so the button shows only its icon, as a square.
+const iconOnly = {
+  labelClassName: '@max-[29.5rem]:sr-only',
+  className: '@max-[29.5rem]:size-11 @max-[29.5rem]:justify-center @max-[29.5rem]:p-0',
+}
+
+/** Lets a long address wrap after the @ rather than mid-word. */
+function EmailAddress({ email }: { email: string }) {
+  const [user, domain] = email.split('@')
+  return (
+    <>
+      {user}@<wbr />
+      {domain}
+    </>
+  )
+}
+
+/**
+ * One way to get in touch: what it is, the detail, and its button on the right.
+ * Narrower than 24rem, the green icon square goes too, so the email fits.
+ */
 function ContactBox({ icon, label, value, button }: ContactBoxProps) {
   return (
-    <div className={`${boxClasses} flex flex-wrap items-center justify-between gap-x-6 gap-y-4 p-6`}>
+    <div className={`${boxClasses} @container flex items-center justify-between gap-4 p-6`}>
       <div className="flex min-w-0 items-center gap-4">
-        <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-site-green/22 text-[1.25rem] text-site-mint">
+        <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-site-green/22 text-[1.25rem] text-site-mint @max-[24rem]:hidden" aria-hidden="true">
           {icon}
         </span>
         <div className="min-w-0">
@@ -69,7 +92,9 @@ function ContactBox({ icon, label, value, button }: ContactBoxProps) {
           <p className="m-0 text-[1.05rem] font-semibold text-white">{value}</p>
         </div>
       </div>
-      <ActionButtons buttons={[button]} />
+      <div className="shrink-0">
+        <ActionButtons buttons={[button]} />
+      </div>
     </div>
   )
 }
